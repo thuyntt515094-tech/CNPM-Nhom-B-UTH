@@ -1,5 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data noupdate="1">
-        <!-- Khung record rules cho erp_knowledge_student -->
+    <data noupdate="0">
+        <!-- Multi-company rules for MF-03 / MF-05 / Source Case -->
+        <record id="rule_knowledge_feedback_company" model="ir.rule">
+            <field name="name">Knowledge Feedback: multi-company</field>
+            <field name="model_id" ref="model_erp_knowledge_feedback"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_knowledge_article_link_company" model="ir.rule">
+            <field name="name">Knowledge Article Link: multi-company</field>
+            <field name="model_id" ref="model_erp_knowledge_article_link"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_knowledge_archive_request_company" model="ir.rule">
+            <field name="name">Knowledge Archive Request: multi-company</field>
+            <field name="model_id" ref="model_erp_knowledge_archive_request"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_knowledge_source_case_company" model="ir.rule">
+            <field name="name">Knowledge Source Case: multi-company</field>
+            <field name="model_id" ref="model_erp_knowledge_source_case"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_knowledge_source_case_note_company" model="ir.rule">
+            <field name="name">Knowledge Source Case Note: multi-company</field>
+            <field name="model_id" ref="model_erp_knowledge_source_case_note"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Feedback: Reader chỉ được sửa/cập nhật feedback của chính mình -->
+        <record id="rule_knowledge_feedback_own_write" model="ir.rule">
+            <field name="name">Knowledge Feedback: reader can only write own feedback</field>
+            <field name="model_id" ref="model_erp_knowledge_feedback"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_reader'))]"/>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Archive Request: Author chỉ xem được yêu cầu do chính mình tạo -->
+        <record id="rule_knowledge_archive_request_author_read" model="ir.rule">
+            <field name="name">Knowledge Archive Request: author own requests</field>
+            <field name="model_id" ref="model_erp_knowledge_archive_request"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_author'))]"/>
+            <field name="domain_force">[('requester_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Archive Request: Editor/Manager xem toàn bộ yêu cầu trong công ty -->
+        <record id="rule_knowledge_archive_request_editor_all" model="ir.rule">
+            <field name="name">Knowledge Archive Request: editor/manager all in company</field>
+            <field name="model_id" ref="model_erp_knowledge_archive_request"/>
+            <field name="groups" eval="[(4, ref('group_knowledge_editor'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
     </data>
 </odoo>
